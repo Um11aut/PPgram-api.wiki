@@ -5,7 +5,7 @@ In this article you'll know how to login, authenticate, or register on PPgram, s
 ### Sending
 For the simplicity and support of multiple programming languages, all of the message have a json type and encoded in `UTF-8`.
 
-By default, when transferring the data through the TCP server, there are no prebuilt headers to get the needed data, how much is the size of the message. Because of that, I decided to make my own header!
+By default, when transferring the data through the TCP server, there are no prebuilt headers to get the size of the message, if we have no size of the message the server cannot know where the message ends. Because of that, I decided to make my own protocol!
 
 This is the message type:
 ```
