@@ -3,9 +3,11 @@ In this article you'll know how to login, authenticate, or register on PPgram, s
 
 ## Message type
 ### Sending
-For the simplicity and support of multiple programming languages, all of the message have a json type and encoded in `UTF-8`.
+For the sake of simplicity and support of multiple programming languages, all of the message are in json and are encoded in `UTF-8`.
 
-By default, when transferring the data through the TCP server, there are no prebuilt headers to get the size of the message, if we have no size of the message the server cannot know where the message ends. Because of that, I decided to make my own protocol!
+By default, when transferring the data through the TCP server, there are no prebuilt headers, so there is no way to get the size of the message, consequently, if we have no size of the message, the server cannot know where exactly the message ends. 
+
+I don't want to get deep into the details, but I decided to make my own protocol!
 
 This is the message type:
 ```
@@ -16,12 +18,21 @@ size=[]\n
 ```
 Where `size=[]` is the size of the initial json message. 
 
-Here is an message simple example in python:
+Here is a simple message example in python:
 ```py
 res = 'size=' + len(message) + '\\n' + message
 ```
 ### Receiving
-For receiving the message, you can get it 
+For receiving the message, you just need to listen for the `PPgram` incoming data!
+
+The type of the message response is:
+```json
+{
+    "ok": true
+    ...
+}
+```
+It's guaranteed that the response message contains the identifier, if the request was completed or not. 
 
 ## Authentication
 If you want to be able to use `PPgram`, you need to be authenticated to our server.
